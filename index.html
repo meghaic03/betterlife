@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Better Life Connecticut</title>
+  <meta name="description" content="Better Life Connecticut empowers individuals and families to build a better future through housing, employment, and financial support.">
+  <style>
+    :root {
+      --accent: #4652a8;
+      --yellow: #f2c443;
+      --text: #111418;
+      --muted: #5b6470;
+      --line: #f0ead2;
+      --soft: #f6f7f9;
+      --tint: #fffef7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: var(--tint);
+      min-height: 100vh;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    nav .container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .brand { font-weight: 700; letter-spacing: -0.01em; }
+    .links { display: flex; gap: 1.75rem; font-size: 0.9rem; color: var(--muted); }
+    .links a:hover { color: var(--text); }
+
+    .hero { padding: 7rem 0 5rem; }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      display: inline-block; padding: 0.75rem 1.4rem; border-radius: 8px;
+      background: var(--accent); color: #fff; font-weight: 600; font-size: 0.95rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--yellow); color: var(--text); }
+
+    section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+    .label {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .statement { font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.5; letter-spacing: -0.01em; max-width: 800px; }
+
+    .goals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 0.5rem; }
+    .goal {
+      padding: 1.75rem; border: 1px solid var(--line); border-radius: 12px;
+      transition: border-color 0.2s;
+    }
+    .goal:hover { border-color: var(--accent); }
+    .goal .num {
+      display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--accent);
+      background: var(--yellow); padding: 0.15rem 0.6rem; border-radius: 999px; margin-bottom: 0.9rem;
+    }
+    .goal h3 { font-size: 1.15rem; letter-spacing: -0.01em; margin-bottom: 0.5rem; }
+    .goal p { color: var(--muted); font-size: 0.97rem; }
+
+    .contact h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 2rem; }
+    .contact-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 640px; }
+    .contact-item {
+      border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .contact-item:hover { border-color: var(--accent); }
+    .contact-item small { display: block; color: var(--muted); font-size: 0.8rem; margin-bottom: 0.2rem; }
+    .contact-item strong { font-weight: 600; word-break: break-word; }
+
+    footer { padding: 2rem 0; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 700px) {
+      .links { display: none; }
+      .goals, .contact-list { grid-template-columns: 1fr; }
+      .hero { padding: 4.5rem 0 3.5rem; }
+      section { padding: 3.5rem 0; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container">
+      <a href="#" class="brand">Better Life Connecticut</a>
+      <div class="links">
+        <a href="#mission">Mission</a>
+        <a href="#goals">Goals</a>
+        <a href="#vision">Vision</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <h1>Better Life Connecticut</h1>
+      <a href="#contact" class="btn">Contact Us</a>
+    </div>
+  </header>
+
+  <section id="mission">
+    <div class="container">
+      <p class="label">Our Mission</p>
+      <p class="statement">At Better Life Connecticut, our mission is to empower individuals and families to build a better future by understanding their unique challenges and providing practical support that leads to lasting stability, independence, and opportunity.</p>
+    </div>
+  </section>
+
+  <section id="goals">
+    <div class="container">
+      <p class="label">Our Goals</p>
+      <div class="goals">
+        <div class="goal">
+          <p class="num">01</p>
+          <h3>Listen and Understand</h3>
+          <p>Every person’s situation is different. We take the time to understand the challenges they face and identify the resources and support they need to improve their quality of life.</p>
+        </div>
+        <div class="goal">
+          <p class="num">02</p>
+          <h3>Help Find Affordable Housing</h3>
+          <p>We assist individuals and families in locating safe and affordable housing options and help explore programs that may reduce or waive security deposits and other move-in costs.</p>
+        </div>
+        <div class="goal">
+          <p class="num">03</p>
+          <h3>Support Employment and Career Growth</h3>
+          <p>We help people find jobs, secure better employment opportunities, increase their working hours, and connect with resources that can lead to career advancement and financial independence.</p>
+        </div>
+        <div class="goal">
+          <p class="num">04</p>
+          <h3>Strengthen Financial Well-Being</h3>
+          <p>We provide guidance on budgeting, managing expenses, reducing debt, building savings, and organizing personal finances to create a strong foundation for long-term success.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision">
+    <div class="container">
+      <p class="label">Our Vision</p>
+      <p class="statement">We envision a community where everyone has the opportunity to live with stability and hope. By addressing essential needs such as food, housing, employment, and financial wellness, we strive to empower people to become self-sufficient and create a better future for themselves and their families.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <p class="label">Contact Us</p>
+      <h2>Get in touch.</h2>
+      <div class="contact-list">
+        <a class="contact-item" href="mailto:betterlifeconnecticut@gmail.com">
+          <small>Email</small>
+          <strong>betterlifeconnecticut@gmail.com</strong>
+        </a>
+        <a class="contact-item" href="tel:+12036665290">
+          <small>Phone</small>
+          <strong>(203) 666-5290</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>Tax Exempt and Government Entities, Employer Id Number: 42-4440314</p>
+      <p>&copy; <span id="year"></span> Better Life Connecticut. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
