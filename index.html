@@ -50,6 +50,10 @@
       transition: background 0.2s, color 0.2s;
     }
     .btn:hover { background: var(--yellow); color: var(--text); }
+    .btn-donate { background: var(--yellow); color: var(--text); }
+    .btn-donate:hover { background: var(--accent); color: #fff; }
+    .btn-sm { padding: 0.5rem 1.1rem; font-size: 0.88rem; }
+    .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
     section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
     .label {
@@ -162,13 +166,17 @@
         <a href="#vision">Vision</a>
         <a href="#contact">Contact</a>
       </div>
+      <a href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-31562" class="btn btn-donate btn-sm" target="_blank" rel="noopener">Donate</a>
     </div>
   </nav>
 
   <header class="hero">
     <div class="container">
       <h1>Better Life Connecticut</h1>
-      <a href="#contact" class="btn">Contact Us</a>
+      <div class="hero-actions">
+        <a href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-31562" class="btn btn-donate" target="_blank" rel="noopener">Donate</a>
+        <a href="#contact" class="btn">Contact Us</a>
+      </div>
     </div>
   </header>
 
