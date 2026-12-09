@@ -73,6 +73,7 @@
 
     .contact h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); letter-spacing: -0.02em; margin-bottom: 2rem; }
     .contact-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 640px; }
+    .direct { margin: 2rem 0 0.9rem; font-weight: 600; color: var(--muted); }
     .contact-item {
       border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem;
       transition: border-color 0.2s;
@@ -83,9 +84,69 @@
 
     footer { padding: 2rem 0; background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 
+    /* Contact form */
+    .contact-form {
+      max-width: 640px; background: #fff; border: 1px solid var(--line);
+      border-radius: 16px; padding: 2rem;
+    }
+    .contact-form h3 { font-size: 1.2rem; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
+    .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.25rem; border: none; }
+    .choice legend { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .choice label {
+      display: block; padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 10px;
+      cursor: pointer; font-weight: 600; transition: border-color 0.2s, background 0.2s;
+    }
+    .choice label small { display: block; font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+    .choice input:checked + label { border-color: var(--accent); background: #f3f4fb; box-shadow: inset 0 0 0 1px var(--accent); }
+    .choice input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .field { margin-bottom: 1rem; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field label span { font-weight: 400; color: var(--muted); }
+    .field input, .field textarea {
+      width: 100%; font: inherit; color: var(--text); padding: 0.7rem 0.85rem;
+      border: 1px solid #ddd6bf; border-radius: 8px; background: #fff; transition: border-color 0.2s;
+    }
+    .field textarea { min-height: 130px; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(70, 82, 168, 0.15); }
+    .contact-form .btn { border: none; cursor: pointer; font: inherit; font-weight: 600; }
+    .form-note { font-size: 0.82rem; color: var(--muted); margin-top: 0.75rem; }
+    .form-note:empty { display: none; }
+    .form-note.success, .form-note.error { font-size: 0.92rem; padding: 0.75rem 1rem; border-radius: 8px; }
+    .form-note.success { color: #1f5130; background: #e8f4ec; }
+    .form-note.error { color: #8a2020; background: #fbeaea; }
+    .contact-form .btn:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Announcement popup */
+    .popup-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(17, 20, 24, 0.45);
+      display: none; align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    .popup-overlay.open { display: flex; animation: fade 0.25s ease; }
+    .popup {
+      position: relative; background: #fff; border-radius: 16px; max-width: 440px; width: 100%;
+      padding: 2.25rem 2rem 2rem; box-shadow: 0 20px 60px rgba(17, 20, 24, 0.25);
+      border-top: 6px solid var(--yellow);
+    }
+    .popup .tag {
+      display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); background: var(--yellow); padding: 0.2rem 0.7rem; border-radius: 999px; margin-bottom: 1rem;
+    }
+    .popup h2 { font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 0.75rem; }
+    .popup p { color: var(--muted); margin-bottom: 1.5rem; }
+    .popup-close {
+      position: absolute; top: 0.9rem; right: 0.9rem; width: 36px; height: 36px; border: none; border-radius: 50%;
+      background: transparent; font-size: 1.4rem; line-height: 1; color: var(--muted); cursor: pointer;
+    }
+    .popup-close:hover { background: var(--line); color: var(--text); }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
     @media (max-width: 700px) {
       .links { display: none; }
-      .goals, .contact-list { grid-template-columns: 1fr; }
+      .goals, .contact-list, .choice, .field-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 1.5rem; }
       .hero { padding: 4.5rem 0 3.5rem; }
       section { padding: 3.5rem 0; }
     }
@@ -157,6 +218,43 @@
     <div class="container">
       <p class="label">Contact Us</p>
       <h2>Get in touch.</h2>
+      <form class="contact-form" id="contact-form" style="position:relative">
+        <h3>Send us a message</h3>
+        <fieldset class="choice">
+          <legend>How can we connect?</legend>
+          <div>
+            <input type="radio" name="reason" id="need-help" value="I need help" checked>
+            <label for="need-help">I need help<small>Housing, jobs, finances, or other support</small></label>
+          </div>
+          <div>
+            <input type="radio" name="reason" id="want-help" value="I want to help">
+            <label for="want-help">I want to help<small>Donate, volunteer, or partner with us</small></label>
+          </div>
+        </fieldset>
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="phone">Phone <span>(optional)</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required placeholder="Tell us a little about your situation or how you'd like to help."></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="direct">Or, contact us directly.</p>
       <div class="contact-list">
         <a class="contact-item" href="mailto:betterlifeconnecticut@gmail.com">
           <small>Email</small>
@@ -177,6 +275,86 @@
     </div>
   </footer>
 
+  <div class="popup-overlay" id="popup" role="dialog" aria-modal="true" aria-labelledby="popup-title">
+    <div class="popup">
+      <button class="popup-close" id="popup-close" aria-label="Close">&times;</button>
+      <span class="tag">December 20th</span>
+      <h2 id="popup-title">Winter Clothing Drive</h2>
+      <p>On December 20th we are holding a winter clothing drive on John's Street. Please reach out if you would like to donate items.</p>
+      <a href="#contact" class="btn" id="popup-cta">Contact Us to Donate</a>
+    </div>
+  </div>
+
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    (function () {
+      var KEY = 'blc-clothing-drive-2026-seen';
+      var END = new Date(2026, 11, 21); // stop showing after Dec 20, 2026
+      var popup = document.getElementById('popup');
+      var seen = false;
+      try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+      if (seen || new Date() >= END) return;
+
+      function close() {
+        popup.classList.remove('open');
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      setTimeout(function () {
+        popup.classList.add('open');
+        document.getElementById('popup-close').focus();
+      }, 800);
+      document.getElementById('popup-close').addEventListener('click', close);
+      document.getElementById('popup-cta').addEventListener('click', close);
+      popup.addEventListener('click', function (e) { if (e.target === popup) close(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    })();
+  </script>
+  <script>
+    (function () {
+      var form = document.getElementById('contact-form');
+      var note = document.getElementById('form-note');
+      var btn = form.querySelector('button[type="submit"]');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var f = form.elements;
+        if (f._honey.value) return; // spam bot filled the hidden field
+        var reason = form.querySelector('input[name="reason"]:checked').value;
+        var data = {
+          _subject: 'Website message: ' + reason + ' – ' + f.name.value.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          Reason: reason,
+          Name: f.name.value.trim(),
+          Email: f.email.value.trim(),
+          Phone: f.phone.value.trim() || 'Not provided',
+          Message: f.message.value.trim(),
+          _replyto: f.email.value.trim()
+        };
+        btn.disabled = true;
+        btn.textContent = 'Sending…';
+        note.className = 'form-note';
+        note.textContent = '';
+        fetch('https://formsubmit.co/ajax/betterlifeconnecticut@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        })
+          .then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Failed'); }); })
+          .then(function () {
+            form.reset();
+            note.className = 'form-note success';
+            note.textContent = 'Thank you! Your message has been sent. We\'ll be in touch soon.';
+          })
+          .catch(function () {
+            note.className = 'form-note error';
+            note.textContent = 'Sorry, something went wrong. Please email us at betterlifeconnecticut@gmail.com or call (203) 666-5290.';
+          })
+          .finally(function () {
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+          });
+      });
+    })();
+  </script>
 </body>
 </html>
